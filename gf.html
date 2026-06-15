@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Afnan ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .heart {
+            font-size: 50px;
+            color: #ff477e;
+            animation: pulse 1.2s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        h1, h2 {
+            color: #ff477e;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #yesBtn, #lockDateBtn {
+            background-color: #ff477e;
+            color: white;
+        }
+
+        #yesBtn:hover, #lockDateBtn:hover {
+            background-color: #ff5c8a;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #a3a3a3;
+            color: white;
+            position: absolute;
+        }
+
+        #rerollBtn {
+            background-color: #ffb3c6;
+            color: #ff477e;
+            margin-top: 15px;
+        }
+
+        #rerollBtn:hover {
+            background-color: #ffc2d1;
+        }
+
+        .date-box {
+            background: #fff0f3;
+            border: 2px dashed #ff477e;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff477e;
+            margin: 20px 0;
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .success-message h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- SCREEN 1: The Question -->
+        <div id="questionArea">
+            <div class="heart">❤️</div>
+            <h1>Afnan, can u go on a date with me? 🥺</h1>
+            <div class="buttons">
+                <button id="yesBtn">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: Picking the Date Type -->
+        <div id="pickerArea" class="hidden">
+            <div class="heart">✨</div>
+            <h2>Yay! What kind of date do you want? 🤔</h2>
+            <p style="color: #666;">Here is an idea:</p>
+            
+            <div id="dateOption" class="date-box">🍿 Cozy Movie Night & Takeout</div>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <button id="lockDateBtn">I love this one! ❤️</button>
+                <button id="rerollBtn">Give me another option 🎲</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: Final Success Screen -->
+        <div id="successArea" class="hidden success-message">
+            <div style="font-size: 60px; margin-bottom: 10px;">🎉🥳💃</div>
+            <h2>It's an official date!</h2>
+            <p>I'm locked in. Get ready for the best time ever! 🥰</p>
+            <div id="finalChoice" style="margin-top: 20px; font-weight: bold; color: #ff477e;"></div>
+        </div>
+    </div>
+
+    <script>
+        // List of random dates she can pick from
+        const dateIdeas = [
+            "🍿 Cozy Movie Night & Takeout",
+            "🍕 Fancy Dinner & Dessert Date",
+            "🎳 Arcade Battle & Bowling Night",
+            "☕ Coffee Shop & Bookstore Stroll",
+            "🌅 Sunset Picnic at the Park",
+            "🍦 Ice Cream & Late Night Drive",
+            "🎨 Painting & Wine (or Juice!) Night",
+            "🎡 Amusement Park Adventure"
+        ];
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const lockDateBtn = document.getElementById('lockDateBtn');
+        const rerollBtn = document.getElementById('rerollBtn');
+        
+        const questionArea = document.getElementById('questionArea');
+        const pickerArea = document.getElementById('pickerArea');
+        const successArea = document.getElementById('successArea');
+        const dateOptionText = document.getElementById('dateOption');
+        const finalChoiceText = document.getElementById('finalChoice');
+
+        // 1. The Running "No" Button Functionality
+        function moveNoButton() {
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // 2. Click "Yes" -> Move to Date Picker Screen
+        yesBtn.addEventListener('click', () => {
+            questionArea.classList.add('hidden');
+            pickerArea.classList.remove('hidden');
+        });
+
+        // 3. Reroll Random Date Ideas
+        rerollBtn.addEventListener('click', () => {
+            let currentIdea = dateOptionText.innerText;
+            let newIdea = currentIdea;
+            
+            // Make sure it picks a DIFFERENT option than the one currently showing
+            while (newIdea === currentIdea) {
+                const randomIndex = Math.floor(Math.random() * dateIdeas.length);
+                newIdea = dateIdeas[randomIndex];
+            }
+            
+            dateOptionText.innerText = newIdea;
+        });
+
+        // 4. Lock in the selection -> Final Screen
+        lockDateBtn.addEventListener('click', () => {
+            const finalSelection = dateOptionText.innerText;
+            pickerArea.classList.add('hidden');
+            successArea.classList.remove('hidden');
+            finalChoiceText.innerText = `Plan: ${finalSelection}`;
+        });
+    </script>
+</body>
+</html>
